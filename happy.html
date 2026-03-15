@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Present 💙</title>
+    <style>
+         :root {
+            --bg: #0a0a0a;
+            --text: #ffffff;
+            --accent: #ffafcc;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Pyidaungsu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Loading Screen */
+        
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1s ease-out;
+        }
+        
+        .btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        /* Photo Stage */
+        
+        .stage {
+            width: 100%;
+            height: 60vh;
+            perspective: 2000px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .carousel {
+            width: 220px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 25s infinite linear;
+        }
+        
+        .photo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 5px solid white;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            -webkit-box-reflect: below 10px linear-gradient(transparent, rgba(0, 0, 0, 0.2));
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotateY(0deg);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+        /* Lyrics Box */
+        
+        .lyrics-box {
+            position: fixed;
+            bottom: 10%;
+            width: 80%;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 300;
+            min-height: 3rem;
+            color: #eeeeee;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .heart {
+            position: absolute;
+            color: var(--accent);
+            pointer-events: none;
+            animation: float 4s linear forwards;
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="song" loop>
+    <source src="./photo/Young and beautiful.mp3" type="audio/mpeg">
+</audio>
+
+    <div id="overlay">
+        <h2 style="margin-bottom: 20px; font-weight: 200;">Waiting for Ko Khant Hmue Paing...</h2>
+        <button class="btn" onclick="start()">🩵CLICK MY HEART🩵</button>
+    </div>
+
+    <div class="stage" id="stage">
+        <div class="carousel" id="carousel">
+            <img class="photo" src="./photo/photo_1_2026-03-15_22-09-44.jpg">
+            <img class="photo" src="./photo/photo_2_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_3_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_4_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_5_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_6_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_7_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_8_2026-03-15_22-09-44.jpg">
+            <img class="photo" src="./photo/photo_9_2026-03-15_22-09-44.jpg">
+            <img class="photo" src="./photo/photo_10_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_11_2026-03-15_22-09-56.jpg">
+            <img class="photo" src="./photo/photo_12_2026-03-15_22-09-44.jpg">
+        </div>
+    </div>
+
+    <div class="lyrics-box" id="lyrics"></div>
+
+    <script>
+        const lyricsData = [{
+            time: 5,
+            text: "Dear Lord, when I get to heaven"
+        }, {
+            time: 9,
+            text: "Please let me bring my man"
+        }, {
+            time: 13,
+            text: "When he comes, tell me that you'll let him in ..."
+        }, {
+            time: 17,
+            text: "Father, tell me if you can ..."
+        }, {
+            time: 21,
+            text: "All that grace, all that body"
+        }, {
+            time: 25,
+            text: "All that face, makes me wanna party"
+        }, {
+            time: 29,
+            text: "He's my sun, he makes me shine like diamonds"
+        }, {
+            time: 38,
+            text: "Will you still love me..."
+        }, {
+            time: 40,
+            text: "When I'm no longer young and beautiful?"
+        }, {
+            time: 50,
+            text: "Happy 21st Birthday to my most special person! 🎂🩵"
+        }, {
+            time: 51,
+            text: "အကိုရဲ့ မွေးနေ့ကစပြီး နောင်နှစ်ပေါင်းများစွာအထိ..."
+        }, {
+            time: 53,
+            text: "အကိုအမြဲတမ်း ပျော်ရွှင်ရယ်မောနိုင်ပါစေလို ဆုတောင်းပေးပါတယ်ဗျာ 🩵"
+        }, {
+            time: 55,
+            text: "ကျွန်တော်ဘေးမှာ အမြဲရှိနေပေးလို ကျေးဇူးအများကြီးတင်ပါတယ်ဗျာ🩵"
+        }, {
+            time: 57,
+            text: "🩵I love you more than words can say! 🩵✨"
+        }];
+
+        function start() {
+            const music = document.getElementById('song');
+            music.play().catch(err => alert("No song"));
+
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('stage').style.display = 'flex';
+            }, 1000);
+
+            // Positioning Photos
+            const photos = document.querySelectorAll('.photo');
+            photos.forEach((p, i) => {
+                p.style.transform = `rotateY(${i * 30}deg) translateZ(450px)`;
+            });
+
+            // Lyrics Sync
+            music.ontimeupdate = () => {
+                const current = music.currentTime;
+                const lyric = lyricsData.find((l, i) =>
+                    current >= l.time && (!lyricsData[i + 1] || current < lyricsData[i + 1].time)
+                );
+                if (lyric) {
+                    const box = document.getElementById('lyrics');
+                    if (box.innerText !== lyric.text) box.innerText = lyric.text;
+                }
+            };
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '🩵';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.bottom = '-20px';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+    </script>
+</body>
+
+</html>
